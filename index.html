@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JUMAN AWAD | متجر الشحن</title>
+<style>
+:root{--gold:#d7b45a;--bg:#090909;--panel:#171717;--muted:#b9b3a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#282116 0,#090909 45%);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:28px 18px;text-align:center;border-bottom:1px solid #493c20}
+.brand{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:1px;color:var(--gold)}
+header p{color:var(--muted);margin:10px 0 0}
+main{max-width:850px;margin:auto;padding:22px 16px}
+h2{color:var(--gold);font-size:22px}
+.panel{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #5a4825;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 12px 32px #0008}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.item{background:#222;border:1px solid #514326;border-radius:14px;padding:16px;text-align:center}
+.item b{display:block;color:var(--gold);margin-bottom:7px}
+label{display:block;margin:13px 0 6px;color:#e8d7aa}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #65542f;background:#0e0e0e;color:white;font:inherit}
+button{background:linear-gradient(90deg,#a77c25,#e5c56c);color:#111;border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:16px;width:100%;margin-top:16px}
+.small{color:var(--muted);font-size:13px;line-height:1.8}
+footer{text-align:center;color:#9b927f;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="brand">JUMAN AWAD</div><p>متجر خدمات الشحن الإلكتروني</p></header>
+<main>
+<section class="panel"><h2>أهلاً بك 👋</h2><p>اختر الخدمة التي تريد الاستفسار عنها، وسنتابع طلبك بعد التواصل معك.</p>
+<div class="grid">
+<div class="item"><b>شحن الألعاب</b><span>أرسل اسم اللعبة ومعرّف اللاعب</span></div>
+<div class="item"><b>باقات الموبايل</b><span>استفسر عن الباقات المتاحة</span></div>
+<div class="item"><b>خدمات رقمية</b><span>اسأل عن الخدمة والسعر</span></div>
+</div></section>
+<section class="panel"><h2>إرسال طلب</h2>
+<form id="order">
+<label for="service">الخدمة المطلوبة</label><select id="service"><option>شحن لعبة</option><option>باقة موبايل</option><option>خدمة رقمية أخرى</option></select>
+<label for="gameid">اسم اللعبة أو الخدمة / معرّف اللاعب (إن وجد)</label><input id="gameid" placeholder="اكتب التفاصيل المطلوبة">
+<label for="amount">المبلغ أو الباقة المطلوبة</label><input id="amount" placeholder="مثال: 5 دولار">
+<label for="currency">العملة</label><select id="currency"><option>الدولار الأمريكي (USD)</option><option>الليرة السورية (SYP)</option></select>
+<label for="contact">وسيلة التواصل</label><input id="contact" placeholder="اسم مستخدم أو رقم للتواصل (اختياري)">
+<button type="submit">إرسال الطلب عبر واتساب</button>
+<p class="small">هذا الموقع نموذج لعرض الخدمات واستقبال الاستفسارات فقط. لا يتم تحصيل أي دفعة داخل الموقع، ولا تكتب كلمات مرور أو بيانات بطاقتك البنكية.</p>
+</form></section>
+<section class="panel"><h2>طرق الدفع المتاحة للاستفسار</h2><div class="grid">
+<div class="item">شام كاش</div><div class="item">سيريتيل كاش</div><div class="item">MTN كاش</div><div class="item">بطاقات بنكية</div>
+</div><p class="small">تأكيد توفر طريقة الدفع والسعر يتم قبل إتمام أي عملية.</p></section>
+</main>
+<footer>© JUMAN AWAD</footer>
+<script>
+document.getElementById('order').addEventListener('submit',function(e){
+ e.preventDefault();
+ const s=document.getElementById('service').value, g=document.getElementById('gameid').value,
+ a=document.getElementById('amount').value, c=document.getElementById('currency').value,
+ contact=document.getElementById('contact').value;
+ const msg=`مرحباً، أريد الاستفسار عن طلب من JUMAN AWAD%0Aالخدمة: ${encodeURIComponent(s)}%0Aالتفاصيل: ${encodeURIComponent(g)}%0Aالمبلغ: ${encodeURIComponent(a)}%0Aالعملة: ${encodeURIComponent(c)}%0Aالتواصل: ${encodeURIComponent(contact)}`;
+ window.location.href='https://wa.me/?text='+msg;
+});
+</script>
+</body></html>
